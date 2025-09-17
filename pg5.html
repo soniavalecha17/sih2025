@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theory Challenge: Match the Pairs</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="pg5.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Theory Challenge: Match the Pairs</h1>
+  <div class="instruction">Drag the correct safety action onto each disaster.</div>
+
+  <div class="game-board">
+    <div class="disasters">
+      <h2>Disasters</h2>
+      <div class="disaster-item" data-disaster="earthquake" ondragover="allowDrop(event)" ondrop="drop(event)">
+        <span class="disaster-icon">🌍</span> Earthquake
+      </div>
+      <div class="disaster-item" data-disaster="flood" ondragover="allowDrop(event)" ondrop="drop(event)">
+        <span class="disaster-icon">🌊</span> Flood
+      </div>
+      <div class="disaster-item" data-disaster="fire" ondragover="allowDrop(event)" ondrop="drop(event)">
+        <span class="disaster-icon">🔥</span> Fire
+      </div>
+    </div>
+
+    <div class="actions">
+      <h2>Safety Actions</h2>
+      <div class="action-item" draggable="true" id="action1" data-action="duck under desk" ondragstart="drag(event)">
+        🪑 Duck under desk
+      </div>
+      <div class="action-item" draggable="true" id="action2" data-action="evacuate calmly" ondragstart="drag(event)">
+        🚶‍♂ Evacuate calmly
+      </div>
+      <div class="action-item" draggable="true" id="action3" data-action="use extinguisher" ondragstart="drag(event)">
+        🧯 Use extinguisher
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress" style="width: 0%;"></div>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="theory" id="theory"></div>
+  <div class="badge" id="badge" style="display:none;">🎉 Great job! You earned the Disaster Matchmaker badge!</div>
+  <a href="pg6.html" class="btn">Let's get to dashboard!!</a>
+</div>
+
+<script>
+let draggedItem = null;
+let correctMatches = 0;
+const totalMatches = 3;
+
+// Disaster → Correct Action mapping
+const correctAnswers = {
+  earthquake: "duck under desk",
+  flood: "evacuate calmly",
+  fire: "use extinguisher"
+};
+
+// Explanations + Wikipedia links
+const explanations = {
+  earthquake: {
+    text: "During an earthquake, ducking under a desk protects you from falling objects and debris.",
+    link: "https://en.wikipedia.org/wiki/Earthquake_safety"
+  },
+  flood: {
+    text: "In floods, evacuating calmly helps prevent panic and ensures safe movement to higher ground.",
+    link: "https://en.wikipedia.org/wiki/Flood"
+  },
+  fire: {
+    text: "For fire, using an extinguisher quickly controls small flames before they spread.",
+    link: "https://en.wikipedia.org/wiki/Fire_safety"
+  }
+};
+
+function drag(event) {
+  draggedItem = event.target;
+}
+
+function allowDrop(event) {
+  event.preventDefault();
+  event.currentTarget.classList.add("dragover");
+}
+
+function drop(event) {
+  event.preventDefault();
+  const target = event.currentTarget;
+  target.classList.remove("dragover");
+
+  if (!draggedItem) return;
+
+  const disaster = target.getAttribute("data-disaster");
+  const action = draggedItem.getAttribute("data-action");
+
+  const feedback = document.getElementById("feedback");
+  const progress = document.querySelector(".progress");
+  const theoryBox = document.getElementById("theory");
+
+  if (correctAnswers[disaster] === action && !target.classList.contains("matched")) {
+    // ✅ Correct match
+    target.appendChild(draggedItem);
+    target.classList.add("matched");
+    correctMatches++;
+
+    feedback.textContent = "✅ Correct match!";
+    feedback.style.color = "#388e3c";
+
+    theoryBox.innerHTML = `
+      <p>${explanations[disaster].text}</p>
+      <a href="${explanations[disaster].link}" target="_blank" class="wiki-link">
+        🔗 Learn more on Wikipedia
+      </a>
+    `;
+
+    // Update progress bar
+    let percent = (correctMatches / totalMatches) * 100;
+    progress.style.width = percent + "%";
+
+    if (correctMatches === totalMatches) {
+      document.getElementById("badge").style.display = "block";
+      feedback.textContent = "🎉 All correct! Well done!";
+    }
+  } else {
+    // ❌ Wrong match
+    feedback.textContent = "❌ Wrong match, try again!";
+    feedback.style.color = "#d32f2f";
+  }
+}
+</script>
+
+</body>
+</html>

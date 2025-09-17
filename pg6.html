@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparedness Scoreboard</title>
+  <link rel="stylesheet" href="pg6.css">
+</head>
+<body>
+  <h1 class="title">Preparedness Scoreboard</h1>
+
+  <div class="container">
+
+    <!-- Left Box (Badges) -->
+    <div class="card badges-card">
+      <h2>Badges Earned</h2>
+      <div class="badges">
+        <div class="badge locked">
+          <img src="badge1.jpg" alt="Badge 1">
+          <p>Rookie</p>
+        </div>
+        <div class="badge locked">
+          <img src="badge2.jpg" alt="Badge 1">
+          
+          <p>Explorer</p>
+        </div>
+        <div class="badge locked">
+          <img src="badge3.jpg" alt="Badge 1">
+          
+          <p>Guardian</p>
+        </div>
+        <div class="badge locked">
+          <img src="badge4.jpg" alt="Badge 4">
+          <p>Hero</p>
+        </div>
+      </div>
+      <button id="unlockBtn">Complete Drill</button>
+    </div>
+
+    <!-- Right Column (Score + Leaderboard) -->
+    <div class="right-column">
+
+      <div class="card score-card">
+        <h2>Your Score</h2>
+        <p id="quizScore">0%</p>
+      </div>
+
+      <div class="card leaderboard-card">
+        <h2>Leaderboard</h2>
+        <div class="table-wrapper">
+          <table class="leaderboard">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Readiness %</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardData"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="pg6.js"></script>
+</body>
+</html>

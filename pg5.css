@@ -1,0 +1,190 @@
+/* =============================
+   General Styles
+   ============================= */
+body {
+  background: lightblue;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #212121;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  background: #ffffffcc;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1.2s ease;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  color: #001233;
+  margin-bottom: 15px;
+  font-size: 2.2em;
+  font-weight: 700;
+  animation: bounceIn 1s ease;
+}
+
+/* =============================
+   Instructions
+   ============================= */
+.instruction {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+  color: #333;
+  animation: fadeSlide 1.5s ease;
+}
+
+/* =============================
+   Game Board Layout
+   ============================= */
+.game-board {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.disasters, .actions {
+  background: #90e0ef;
+  border-radius: 12px;
+  padding: 20px;
+  width: 45%;
+  min-width: 280px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.disasters:hover, .actions:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+/* =============================
+   Items
+   ============================= */
+.disaster-item, .action-item {
+  background: white;
+  margin: 12px 0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.disaster-item:hover, .action-item:hover {
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+  transform: scale(1.05);
+}
+
+.disaster-item.dragover {
+  border: 2px dashed #2a7ae2;
+  background: #caf0f8;
+}
+
+/* Icons */
+.disaster-icon {
+  font-size: 26px;
+}
+
+/* =============================
+   Progress Bar
+   ============================= */
+.progress-bar {
+  background: #e0e0e0;
+  border-radius: 10px;
+  height: 12px;
+  margin: 25px auto;
+  width: 90%;
+  overflow: hidden;
+}
+
+.progress {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
+
+/* =============================
+   Feedback + Badge
+   ============================= */
+.feedback {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 1.2em;
+  min-height: 35px;
+  font-weight: bold;
+  animation: fadeSlide 0.8s ease;
+}
+
+.badge {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 1.5em;
+  color: #388e3c;
+  font-weight: bold;
+  background: #e6ffe6;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 2px solid #28a745;
+  display: inline-block;
+  animation: bounceIn 1s ease forwards;
+}
+
+/* =============================
+   Animations
+   ============================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeSlide {
+  0%   { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================
+   Responsive Design
+   ============================= */
+@media (max-width: 768px) {
+  .game-board {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .disasters, .actions {
+    width: 100%;
+  }
+}
+.btn{
+  height:10vh;
+    width:40vh;
+    background-color:lightgreen;
+    font-size: 20px;
+    margin-left: 20vh;
+    border-radius: 20px;
+}

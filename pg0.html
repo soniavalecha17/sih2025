@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Opening Animation</title>
+  <link rel="stylesheet" href="pg0.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body >
+  
+  <!-- Book -->
+  <div class="book" id="book">
+    <div id="main">
+      <div class="left-panel">
+      <div class="overview">
+        <h1>Disaster Preparedness Dashboard</h1>
+        <p>Stay informed. Be prepared. Build resilience.</p>
+      </div>
+        <div class="carousel-container">
+    <div class="carousel-track">
+      <div class="slide flood">
+        <img src="disaster.jpg" alt="Flood">
+        <p>A disaster is like a surprise exam,if you know your concepts well no need to worry!</p>
+      </div>
+      <div class="slide earthquake">
+        <a href="Disaster Management Concept.pdf" target="_blank">
+        <img src="managecycle.jpg" alt="Earthquake">
+        </a>
+        <p>Stages of Disaster-Basics of Concepts</p>
+      </div>
+      <div class="slide cyclone">
+        <a href="213-chapter-24--fire--ems-instructor-notes.pdf" target="_blank">
+        <img src="img3.jpg" alt="Cyclone">
+        </a>
+        <p>Emergency Services-the knight in shining armour</p>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+      <div class="right-panel">
+        <div class="widget">
+          <h3>DISASTER</h3>
+          <p>DIS ---> bad</p>
+          <p>SASTER ---> star</p>
+        </div>
+          <div class="widget">
+          <h3>Disaster True Meaning</h3>
+          <p>The true meaning of the word is 'bad star'</p>
+          <p>But when people hear the word they panic.</p><p>Instead learn how to shine again in chaos.</p>
+        </div>
+      </div>  
+    </div>
+    <div class="page left">
+      <div class="contents">
+        <h4>Get the answers to...</h4>
+        <ul>Why</ul>
+        <ul>How</ul>
+        <ul>When</ul>
+        <h4>but with a fun twist!</h4>
+      </div>
+      <div id="sidebar">
+        <i data-lucide="home" class="icon home"></i>
+        <i data-lucide="laptop" class="icon lap"></i>
+        <i data-lucide="shield" class="icon s"></i>
+      </div>
+    </div>
+    <div class="page right">
+      <img src="girl.jpg" class="img1">
+      <a href="pg2.html"><button id="next"> Next---></button></a>
+    </div>
+    <h1 id="head">Module : Disaster Management</h1>
+    <h2 id="pa" class="p"></h2>
+    <button class="start-btn" id="openBtn">Open Book</button>
+  </div>
+
+  <!-- Homepage -->
+  <div class="homepage" id="homepage">
+  </div>
+  </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const text = "Seeing the disaster management with different light so that you are prepared for any situation";
+    let i = 0;
+    const pa = document.getElementById("pa");
+    const speed = 80;
+    function typeWriter() {
+          if (i < text.length) {
+            pa.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+          }
+        }
+    typeWriter();
+    const openBtn = document.getElementById("openBtn");
+    const book = document.getElementById("book");
+    const head = document.getElementById("head");
+    const side =document.getElementById("sidebar");
+    const main = document.getElementById("main");    
+    const homepage = document.getElementById("homepage");
+    homepage.style.display="none";
+    document.getElementById("next").style.display="none";
+    side.style.display="none";
+    main.style.display="none";
+    openBtn.addEventListener("click", () => {
+      // Step 1: instantly hide text + button
+      head.style.display = "none";
+      pa.style.display = "none";
+      openBtn.style.display="none";      
+      // Step 2: start flipping the page
+      book.classList.add("open");
+      // Step 3: show homepage after flip finishes (1.5s = animation duration)
+      setTimeout(() => { 
+        side.style.display="flex";
+        side.classList.add("show"); 
+        homepage.classList.add("show");
+        main.style.display="flex";
+        main.classList.add("show");  
+        document.getElementById("next").style.display="block";
+        document.getElementById("next").classList.add("show");
+      }, 1500);
+    });
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const dots = document.querySelectorAll('.dot');
+    let currentIndex = 0;
+
+    function updateCarousel(index) {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    function autoSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel(currentIndex);
+    }
+
+    let slideInterval = setInterval(autoSlide, 4000);
+
+    // Allow manual dot click
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateCarousel(currentIndex);
+        clearInterval(slideInterval);
+        slideInterval = setInterval(autoSlide, 4000);
+      });
+    });
+  </script>
+</body>
+</html>

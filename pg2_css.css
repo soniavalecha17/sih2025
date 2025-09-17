@@ -1,0 +1,323 @@
+*{
+    margin:0%;
+    padding: 0%;
+    box-sizing: border-box;
+    background-color: lightblue;
+}
+
+body{
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flashcards{
+    margin:10px;
+    margin-top: 15vh;
+    text-align: center;
+    align-items: center;
+    justify-content: space-around;
+    display: flex;
+    padding:20px;
+    gap:40px; /*between cards*/
+    background-color: lightblue;
+    position: relative;
+}
+
+.card{
+    height:55vh;
+    width:30vh;
+    cursor:pointer;
+    padding:10px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    background-color: white;
+    border: 1px solid black;
+    flex-direction: column;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    perspective: 1000px;
+}
+
+.front{
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+    background: white;
+    backface-visibility: hidden;
+}
+#heading{
+    text-align: center;
+    font-size: 10vh;
+    margin-top: 20px;
+}
+p{
+    text-align: center;
+    font-size: 3vh;
+    margin-bottom: 20px;
+    backface-visibility: hidden;
+}
+/*Bounce animation*/
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px); /* move up */
+  }
+  60% {
+    transform: translateY(-10px);  /* small bounce */
+  }
+}
+.card:hover {
+  animation:bounce 1s;
+}
+
+.image{
+  width: 100%;
+  height: 120px;
+  object-fit: initial;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: white;
+  backface-visibility: hidden;
+}
+.card p{
+    text-align: center;
+    object-fit: initial;
+    background: none;
+    margin-top: 18px;
+    padding: 0 5px;
+    font-size: 20px;
+}
+
+.card.flipped .card-inner{
+    transform: rotateY(180deg);
+}
+
+.back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  padding: 15px;
+  text-align: center;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  background: white;
+  transform-style: preserve-3d;
+}
+
+.back h3 {
+  margin-bottom: 10px;
+  color: #333;
+  background: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bolder;
+  font-size: 30px;
+}
+
+.back #btn{
+    width:100px;
+    height:40px;
+    border-radius: 4px;
+    margin:1px solid black;
+    font-size: 14px;
+}
+
+.timeline-ahead{
+  height:10vh;
+  width:40vh;
+  border-radius: 20px;
+  color: black;
+  background: none;
+  text-decoration: solid;
+  margin-top: 7vh;
+  justify-content: center;
+  font-size: 30px;
+  cursor:pointer;
+  background-color: rgb(246, 183, 38);
+}
+
+.timeline-ahead:hover{
+    background-color: rgb(87, 146, 247);
+}
+
+h2{
+  font-size: 50px;
+  margin-top: 10vh;
+}
+
+.timeline-button{
+  height:15vh;
+  width:20vh;
+  border-radius: 50%;
+  color: black;
+  background: none;
+  text-decoration: solid;
+  justify-content: center;
+  font-size: 15px;
+  cursor:pointer;
+  background-color: lightskyblue;
+  color: inherit;
+  position: relative;
+  z-index: 1;
+  display:flex;
+  align-items: center;
+  text-align: center;
+  font-weight: bolder;
+}
+
+.timeline{
+  display: grid;
+  grid-template-columns:repeat(5, 1fr);
+  justify-items: center;
+  align-items: center;
+  width:95%;
+  max-width: 1200px;
+  height: 15vh;
+  gap:30px;
+  margin-top: 30px;
+}
+
+.timeline-curve {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+.timeline-container{
+  position: relative;
+}
+
+.timeline-button:hover{
+  background-color: rgb(87, 146, 247);
+}
+
+#map{
+  font-size: 30px;
+  margin-top: 50vh;
+}
+
+#indiamap{
+  height:70vh;
+  width:70vh;
+  padding:10px;
+}
+
+.survivor-card{
+    padding:20px;
+    height:60vh;
+    width:50vh;
+    cursor:pointer;
+    padding:10px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    background-color: white;
+    border: 1px solid black;
+    flex-direction: column;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    perspective: 1000px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.front-survivor{
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+    background: white;
+    backface-visibility: hidden;
+    color:rgb(18, 28, 43);
+}
+
+h6{
+  font-size: 20px;
+  background: white;
+  font-weight: lighter;
+}
+
+h4{
+  margin-top: 10px;
+  font-size: 40px;
+}
+
+.survivor-container{
+    margin:10px;
+    margin-top: 5vh;
+    text-align: center;
+    align-items: center;
+    justify-content: space-around;
+    display: flex;
+    padding:20px;
+    gap:40px; /*between cards*/
+    background-color: lightblue;
+}
+
+#fire{
+  background: none;
+  font-size: 40px;
+}
+
+.why-container{
+    padding:20px;
+    height:60vh;
+    width:50vh;
+    cursor:pointer;
+    padding:10px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    background-color: #5190d4;
+    border: 1px solid black;
+    flex-direction: column;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    perspective: 1000px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.why{
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 40px;
+  margin-top: 20vh;
+  background: none;
+}
+#para{
+  background-color: #5190d4;
+}
+
+
+
+
+
+
+
+
+
